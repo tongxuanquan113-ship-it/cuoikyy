@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương học phần - JavaLearn</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.crumb{color:var(--muted);font-size:.9rem;margin-bottom:10px}
+.crumb a{text-decoration:none;font-weight:600}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:26px;padding-top:20px;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><i>☕</i>JavaLearn</a>
+  <nav>
+    <a href="../index.html">Trang chủ</a>
+    <a href="index.html" class="on">Học online</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="side" id="side"></aside>
+  <article class="doc" id="doc"></article>
+</div>
+<script src="data.js"></script>
+<script>
+const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const id = Number(new URLSearchParams(location.search).get('c')) || 1;
+const ch = CHAPTERS.find(c => c.id === id) || CHAPTERS[0];
+document.title = 'Chương ' + ch.id + ' - JavaLearn';
+document.getElementById('side').innerHTML = CHAPTERS.map(c =>
+  `<a href="chuong.html?c=${c.id}" class="${c.id === ch.id ? 'on' : ''}">${c.icon} Chương ${c.id}: ${c.title}</a>`).join('');
+document.getElementById('doc').innerHTML = `
+  <div class="crumb"><a href="index.html">Học online</a> › Chương ${ch.id}</div>
+  <h1>${ch.icon} Chương ${ch.id}: ${ch.title}</h1><p style="color:var(--muted)">${ch.desc}</p>
+  <h2 class="sec-title">📖 Lý thuyết</h2>${ch.theory}
+  <h2 class="sec-title">🎯 Bài tập (từ dễ đến khó)</h2>` +
+  ch.ex.map((e, i) => `<div class="ex"><span class="lv l${e.lv}">Mức ${e.lv + 1}: ${LEVELS[e.lv]}</span><b>Bài ${i + 1}.</b> ${e.q}
+    <details><summary>Xem lời giải</summary><pre>${esc(e.a)}</pre></details></div>`).join('') +
+  (() => {
+    const p = CHAPTERS.find(c => c.id === ch.id - 1), n = CHAPTERS.find(c => c.id === ch.id + 1);
+    return `<div class="pager">${p ? `<a class="btn sec" href="chuong.html?c=${p.id}">← Chương ${p.id}</a>` : '<span></span>'}
+      <a class="btn" href="thuchanh.html">💻 Làm bài kiểm tra</a>
+      ${n ? `<a class="btn sec" href="chuong.html?c=${n.id}">Chương ${n.id} →</a>` : '<span></span>'}</div>`;
+  })();
+</script>
+</body>
+</html>
