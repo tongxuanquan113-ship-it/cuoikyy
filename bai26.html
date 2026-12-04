@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài tập 26 - Game kiểm tra tốc độ (3 Level)</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bai26.css">
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← Về trang chủ</a>
+  <h1>🎯 Game kiểm tra tốc độ</h1>
+  <p class="sub">Bài tập 26 – 3 Level, lưu Top 5 người chơi tốt nhất</p>
+  <div class="hud">
+    <div class="box"><small>Điểm số</small><b id="score">0</b></div>
+    <div class="box"><small>Thời gian (giây)</small><b id="time">30</b></div>
+    <div class="box wide"><small>Cấp độ</small><b id="level">Level 1</b><div class="bar"><div id="progBar"></div></div><small id="progText" style="margin-top:4px;text-transform:none"></small></div>
+  </div>
+  <div class="controls">
+    <label class="nameline">Tên: <input type="text" id="nameInput" maxlength="20" placeholder="Nhập tên người chơi"></label>
+    <label>⏱ <select id="timeSel"><option value="15">15 giây</option><option value="30" selected>30 giây</option><option value="45">45 giây</option><option value="60">60 giây</option></select></label>
+    <button class="btn" id="startBtn">Bắt đầu trò chơi</button>
+  </div>
+  <div class="controls">
+    <button class="btn alt" id="colorBtn">🎨 Đổi màu nền</button>
+    <button class="btn alt" id="playerBtn">👤 Người chơi</button>
+  </div>
+  <div class="player" id="player"></div>
+  <div class="scroll"><div class="stage"><div id="arena"><div id="toast"></div><div class="target" id="target"></div><div id="result"></div></div></div></div>
+  <section class="lb">
+    <h2>🏅 Top 5 người chơi tốt nhất <button class="btn alt sm" id="clearBtn">Xóa</button></h2>
+    <table><thead><tr><th>#</th><th>Người chơi</th><th>Điểm</th><th>Level</th><th>Thời gian chơi</th></tr></thead><tbody id="lbBody"></tbody></table>
+  </section>
+</div>
+<script src="bai26.js"></script>
+</body>
+</html>
